@@ -3,7 +3,7 @@ name = "confluence-to-md"
 version = "0.1.0"
 description = "Confluence Space to Markdown exporter"
 authors = [
-    {name = "silveimar", email = "silveimar@github.com"},
+    {name = "silveimar", email = "6440797+silveimar@users.noreply.github.com"},
 ]
 dependencies = [
     "requests>=2.31.0",
