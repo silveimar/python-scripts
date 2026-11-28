@@ -17,7 +17,7 @@ A Python script that exports an entire Confluence space to well-structured Markd
 ## Requirements
 
 ### System Requirements
-- Python 3.6+
+- Python 3.8+
 - **Pandoc** (recommended): Install via `brew install pandoc` (macOS) or from [pandoc.org](https://pandoc.org/installing.html)
 
 ### Python Dependencies
@@ -40,6 +40,7 @@ You need a Confluence API token to use this script:
 2. Create an API token
 3. Set environment variables:
    ```bash
+   export CONFLUENCE_URL="https://your-domain.atlassian.net/wiki"
    export CONFLUENCE_EMAIL="your-email@example.com"
    export CONFLUENCE_API_TOKEN="your-api-token"
    ```
@@ -68,7 +69,7 @@ python confluence-to-md.py \
 
 | Argument | Description | Default |
 |----------|-------------|---------|
-| `--url` | Confluence base URL | `https://legitscript.atlassian.net/wiki` |
+| `--url` | Confluence base URL | `$CONFLUENCE_URL` |
 | `--space` | **Required** - Space key to export | - |
 | `--email` | Authentication email | `$CONFLUENCE_EMAIL` |
 | `--token` | API token | `$CONFLUENCE_API_TOKEN` |

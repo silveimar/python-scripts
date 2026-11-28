@@ -1,8 +1,8 @@
 {
-    "org": "kompliant",
-    "output": "repo_inventory-kompliant.csv",
+    "org": "your-org",
+    "output": "repo_inventory.csv",
     "clone_mode": "full",
-    "clone_root": "./repos-kompliant",
+    "clone_root": "./repos",
     "include_archived": false,
     "concurrency": 3,
     "stale_days": 120,

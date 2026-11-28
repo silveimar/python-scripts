@@ -14,7 +14,7 @@ A local-only Python tool that inventories GitHub repositories and outputs a CSV 
 
 ## Prerequisites
 
-1. **Python 3.7+**
+1. **Python 3.8+**
 2. **GitHub CLI (`gh`)**: Install from [https://cli.github.com/](https://cli.github.com/)
 3. **Git**: Required for cloning repositories
 4. **Authentication**: Run `gh auth login` to authenticate with GitHub
@@ -34,11 +34,11 @@ chmod +x repo_inventory.py
 ### Basic Usage
 
 ```bash
-python repo_inventory.py --org kompliant
+python repo_inventory.py --org your-org
 ```
 
 This will:
-- Fetch all repositories from the `kompliant` organization
+- Fetch all repositories from the `your-org` organization
 - Clone them in blobless mode (fast, no file contents)
 - Generate `repo_inventory.csv` with all metadata
 
@@ -46,49 +46,49 @@ This will:
 
 ```bash
 # Specify output file
-python repo_inventory.py --org kompliant --output my_inventory.csv
+python repo_inventory.py --org your-org --output my_inventory.csv
 
 # Include archived repositories
-python repo_inventory.py --org kompliant --include-archived
+python repo_inventory.py --org your-org --include-archived
 
 # Process only first 10 repos (for testing)
-python repo_inventory.py --org kompliant --max-repos 10
+python repo_inventory.py --org your-org --max-repos 10
 
 # Filter repos by name patterns
-python repo_inventory.py --org kompliant --repo-name-starts-with "terraform-"
-python repo_inventory.py --org kompliant --repo-name-contains "api"
-python repo_inventory.py --org kompliant --repo-name-pattern "^microservice-.*"
+python repo_inventory.py --org your-org --repo-name-starts-with "terraform-"
+python repo_inventory.py --org your-org --repo-name-contains "api"
+python repo_inventory.py --org your-org --repo-name-pattern "^microservice-.*"
 
 # Use full clone mode (slower but more accurate)
-python repo_inventory.py --org kompliant --clone-mode full
+python repo_inventory.py --org your-org --clone-mode full
 
 # Increase concurrency for faster processing
-python repo_inventory.py --org kompliant --concurrency 16
+python repo_inventory.py --org your-org --concurrency 16
 
 # Adjust rate limiting (if hitting rate limits)
-python repo_inventory.py --org kompliant --api-concurrency 5 --rate-limit-delay 0.2
+python repo_inventory.py --org your-org --api-concurrency 5 --rate-limit-delay 0.2
 
 # Enable verbose logging
-python repo_inventory.py --org kompliant --verbose
+python repo_inventory.py --org your-org --verbose
 
 # Dry run (test API access without cloning)
-python repo_inventory.py --org kompliant --dry-run
+python repo_inventory.py --org your-org --dry-run
 ```
 
 ### Advanced Usage
 
 ```bash
 # Use configuration file
-python repo_inventory.py --config config.json
+python repo_inventory.py --config example-config.json
 
 # Resume from previous run
-python repo_inventory.py --org kompliant --log-jsonl inventory.jsonl --resume
+python repo_inventory.py --org your-org --log-jsonl inventory.jsonl --resume
 
 # Clean up cloned repos after scanning
-python repo_inventory.py --org kompliant --cleanup
+python repo_inventory.py --org your-org --cleanup
 
 # Skip repos that already exist locally
-python repo_inventory.py --org kompliant --skip-existing
+python repo_inventory.py --org your-org --skip-existing
 ```
 
 ## Configuration File
@@ -97,7 +97,7 @@ Create a JSON or YAML file to store common settings:
 
 ```json
 {
-  "org": "kompliant",
+  "org": "your-org",
   "output": "repo_inventory.csv",
   "clone_mode": "blobless",
   "clone_root": "./repos",
@@ -250,20 +250,20 @@ python repo_inventory.py --org myorg --max-repos 5 --verbose
 
 ```bash
 # Process only repos starting with "terraform-"
-python repo_inventory.py --org kompliant --repo-name-starts-with "terraform-" --verbose
+python repo_inventory.py --org your-org --repo-name-starts-with "terraform-" --verbose
 
 # Process repos containing "api" in the name
-python repo_inventory.py --org kompliant --repo-name-contains "api" --max-repos 20
+python repo_inventory.py --org your-org --repo-name-contains "api" --max-repos 20
 
 # Use regex pattern for complex filtering
-python repo_inventory.py --org kompliant --repo-name-pattern "^(terraform|pulumi)-.*" --verbose
+python repo_inventory.py --org your-org --repo-name-pattern "^(terraform|pulumi)-.*" --verbose
 ```
 
 ### Full Production Run
 
 ```bash
 python repo_inventory.py \
-  --org kompliant \
+  --org your-org \
   --output inventory.csv \
   --clone-mode blobless \
   --concurrency 16 \
@@ -275,10 +275,10 @@ python repo_inventory.py \
 
 ```bash
 # First run
-python repo_inventory.py --org kompliant --log-jsonl inventory.jsonl
+python repo_inventory.py --org your-org --log-jsonl inventory.jsonl
 
 # Later, resume from where you left off
-python repo_inventory.py --org kompliant --log-jsonl inventory.jsonl --resume
+python repo_inventory.py --org your-org --log-jsonl inventory.jsonl --resume
 ```
 
 ## License

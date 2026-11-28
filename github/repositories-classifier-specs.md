@@ -2,7 +2,7 @@
 
 ### Goal
 
-Build a **local-only** Python tool that inventories all Kompliant GitHub repositories and outputs a CSV with these columns:
+Build a **local-only** Python tool that inventories all GitHub repositories of an organization and outputs a CSV with these columns:
 
 `repo_name,description,latest_tag,has_package?,latest_release,clone_url,lanjuages_list,main_language,num_branches,main_branch,category,component_type,total_files,iac_hits,code_hits,pipeline_hits,doc_hits,has_readme?,created_at,last_updated_at,last_updated_by,codeowners,risk_signals`
 
@@ -16,7 +16,7 @@ Build a **local-only** Python tool that inventories all Kompliant GitHub reposit
 
 ### Inputs
 
-* GitHub org name (e.g., `kompliant` or whichever org contains the repos).
+* GitHub org name (e.g., `your-org`).
 * Optional flags (see CLI / Usage Requirements section for complete list).
 
 ### Output
@@ -467,7 +467,7 @@ If `--config` is provided, load settings from JSON/YAML file:
 
 ```json
 {
-  "org": "kompliant",
+  "org": "your-org",
   "output": "repo_inventory.csv",
   "clone_mode": "blobless",
   "clone_root": "./repos",
